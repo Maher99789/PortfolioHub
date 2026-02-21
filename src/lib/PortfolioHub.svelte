@@ -16,8 +16,8 @@
 
     import maher from "../assets/maher.jpg";
 
-    const viewAnimation = "/viewer.lottie"; // must be in public/
-    const welcomeAnimation = "/Welcome.lottie"; // must be in public/
+    const viewAnimation = "/viewer.lottie";
+    const welcomeAnimation = "/Welcome.lottie";
 </script>
 
 <section class="portfolio">
@@ -52,7 +52,7 @@
 
         <!-- Navigation Bar with Icons -->
         <nav class="nav-bar">
-            <a href="/Cv" data-label="CV">
+            <a href="/cv" data-label="CV">
                 <FontAwesomeIcon icon={faFileAlt} />
             </a>
             <a
@@ -76,14 +76,11 @@
             >
                 <FontAwesomeIcon icon={faLinkedin} />
             </a>
-            <a href="/projects" target="_blank" data-label="Projects">
+            <a href="/projects" data-label="Projects">
                 <FontAwesomeIcon icon={faMicrochip} />
             </a>
-            <a href="/embedded-guide.pdf" target="_blank" data-label="PDFs">
+            <a href="/embedded-guide.pdf" data-label="PDFs">
                 <FontAwesomeIcon icon={faFilePdf} />
-            </a>
-            <a href="/resources" target="_blank" data-label="Resources">
-                <FontAwesomeIcon icon={faBook} />
             </a>
         </nav>
     </div>
@@ -103,40 +100,37 @@
     }
 
     .back-button {
-        align-self: flex-start;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
     }
-
     .back-link {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        background: #1e293b;
-        padding: 1rem 1rem;
-        border-radius: 6px;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 500;
-        transition:
-            background 0.2s,
-            transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #1e293b;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
     }
     .back-link:hover {
-        background: #22c55e;
-        transform: scale(1.05);
+    background: #38bdf8;
+    transform: scale(1.05);
     }
 
-    /* Profile photo */
     .profile-photo {
         position: absolute;
-        top: 3rem; /* lowered from very top */
         right: 3rem;
     }
     .profile-photo img {
         width: 120px;
         height: 120px;
         border-radius: 50%;
-        border: 2px solid #22c55e;
-        box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+        border: 2px solid #38bdf8;
+        box-shadow: 0 0 12px rgba(39, 147, 197, 0.6);
         object-fit: cover;
     }
 
@@ -144,14 +138,14 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        justify-content: space-evenly; /* evenly distribute items */
+        justify-content: space-evenly;
         align-items: center;
         width: 100%;
-        gap: 0.5rem; /* small spacing */
+        gap: 0.5rem;
     }
 
     .welcome-animation-wrapper {
-        width: 260px; /* smaller */
+        width: 260px; 
         height: 200px;
     }
 
@@ -172,15 +166,15 @@
 
     .intro-cadre {
         padding: 0.8rem 1.5rem;
-        border: 2px solid #22c55e; /* glowing green border */
-        border-radius: 12px; /* rounded corners */
+        border: 2px solid #38bdf8;
+        border-radius: 12px; 
         background: rgba(
             30,
             41,
             59,
             0.7
-        ); /* semi-transparent dark background */
-        box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); /* neon glow */
+        ); 
+        box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
         display: inline-block;
     }
 
@@ -188,11 +182,11 @@
         font-family: "Poppins", sans-serif;
         font-size: 2rem;
         text-align: center;
-        color: #22c55e;
-        margin: 0; /* remove default margins */
+        color: #38bdf8;
+        margin: 0;
         text-shadow:
-            0 0 10px #22c55e,
-            0 0 20px #16a34a;
+            0 0 10px #38bdf8,
+            0 0 20px #38bdf8;
     }
 
     .nav-bar {
@@ -217,11 +211,9 @@
             transform 0.2s;
     }
     .nav-bar a:hover {
-        background: #22c55e;
+        background: #38bdf8;
         transform: scale(1.1);
     }
-
-    /* Custom tooltip */
     .nav-bar a::after {
         content: attr(data-label);
         position: absolute;
@@ -229,7 +221,7 @@
         left: 50%;
         transform: translateX(-50%);
         background: #0f172a;
-        color: #22c55e;
+        color: #38bdf8;
         padding: 0.3rem 0.6rem;
         border-radius: 4px;
         font-size: 0.8rem;
@@ -240,7 +232,7 @@
         transition:
             opacity 0.2s,
             transform 0.2s;
-        box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        box-shadow: 0 0 8px rgba(45, 150, 199, 0.6);
     }
     .nav-bar a:hover::after {
         opacity: 1;

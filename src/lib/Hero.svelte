@@ -1,12 +1,11 @@
 <script lang="ts">
   import { DotLottieSvelte } from "@lottiefiles/dotlottie-svelte";
-  const robotAnimation = "/CuteRobot.lottie"; // must be in public/
+  const robotAnimation = "/CuteRobot.lottie"; 
 </script>
 
 <section class="hero">
   <div class="hero-content">
     <div class="robot-wrapper">
-      <!-- Wrap the player in a div for styling -->
       <div class="w-full h-full">
         <DotLottieSvelte src={robotAnimation} autoplay loop />
       </div>
@@ -29,7 +28,7 @@
 
 <style>
 .hero {
-  height: 100vh; /* full viewport */
+  height: 100vh;
   width: 100%;
   display: flex;
   align-items: center;

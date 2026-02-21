@@ -3,13 +3,13 @@
   import Hero from "./lib/Hero.svelte";
   import PortfolioHub from "./lib/PortfolioHub.svelte";
   import Cv from "./lib/Cv.svelte";
+  import Projects from "./lib/Projects.svelte";
 
-
-  // Define routes as an array of objects
   const routes: RouteConfig[] = [
     { path: "/", component: Hero },
     { path: "/portfolio", component: PortfolioHub },
-    { path: "/Cv", component: Cv },
+    { path: "/cv", component: Cv },
+    { path: "/projects", component: Projects },
   ];
 </script>
 
@@ -19,7 +19,7 @@
 
 <style>
   main {
-    height: 100vh; /* ensure main fills viewport */
+    height: 100vh;
     margin: 0;
     padding: 0;
   }
