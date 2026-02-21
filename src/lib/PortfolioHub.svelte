@@ -6,11 +6,9 @@
         faFilePdf,
         faFileAlt,
         faMicrochip,
-        faBook,
     } from "@fortawesome/free-solid-svg-icons";
     import {
         faGithub,
-        faGitlab,
         faLinkedin,
     } from "@fortawesome/free-brands-svg-icons";
 
@@ -61,13 +59,6 @@
                 data-label="GitHub"
             >
                 <FontAwesomeIcon icon={faGithub} />
-            </a>
-            <a
-                href="https://gitlab.com/Souey_Maher"
-                target="_blank"
-                data-label="GitLab"
-            >
-                <FontAwesomeIcon icon={faGitlab} />
             </a>
             <a
                 href="https://www.linkedin.com/in/maher-souey"
