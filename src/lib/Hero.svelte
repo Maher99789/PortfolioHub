@@ -1,5 +1,6 @@
 <script lang="ts">
   import { DotLottieSvelte } from "@lottiefiles/dotlottie-svelte";
+  import { route } from "@mateothegreat/svelte5-router";
   const robotAnimation = "/CuteRobot.lottie"; 
 </script>
 
@@ -19,7 +20,7 @@
         Don’t hesitate to send me a message if you want to ask anything.
       </p>
       <div class="buttons">
-        <a href="/portfolio" class="primary">Portfolio Hub</a>
+        <a href="/portfolio" use:route class="primary">Portfolio Hub</a>
         <a href="mailto:mahersoei2@gmail.com" class="secondary">Contact Me</a>
       </div>
     </div>

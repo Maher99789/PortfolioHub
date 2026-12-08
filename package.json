@@ -1,11 +1,11 @@
 {
-  "name": "embedded-portfolio",
+  "name": "maher-souey-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
@@ -22,14 +22,8 @@
     "@fortawesome/free-brands-svg-icons": "^7.2.0",
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
     "@fortawesome/svelte-fontawesome": "^0.2.4",
-    "@iconify/svelte": "^5.2.1",
     "@lottiefiles/dotlottie-svelte": "^0.8.14",
     "@mateothegreat/svelte5-router": "^2.16.19",
-    "@supabase/supabase-js": "^2.97.0",
-    "@sveltejs/kit": "^0.0.30",
-    "firebase": "^12.9.0",
-    "svelte-icons": "^2.1.0",
-    "svelte-lottie": "^0.0.0",
-    "svelte-routing": "^2.13.0"
+    "pdfjs-dist": "^4.10.38"
   }
 }

@@ -1,11 +1,13 @@
 <script lang="ts">
     import { DotLottieSvelte } from "@lottiefiles/dotlottie-svelte";
     import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
+    import { route } from "@mateothegreat/svelte5-router";
     import {
         faArrowLeft,
-        faFilePdf,
         faFileAlt,
         faMicrochip,
+        faBookOpen,
+        faWaveSquare,
     } from "@fortawesome/free-solid-svg-icons";
     import {
         faGithub,
@@ -21,7 +23,7 @@
 <section class="portfolio">
     <!-- Back Arrow -->
     <div class="back-button">
-        <a href="/" class="back-link">
+        <a href="/" use:route class="back-link">
             <FontAwesomeIcon icon={faArrowLeft} /> Back
         </a>
     </div>
@@ -50,7 +52,7 @@
 
         <!-- Navigation Bar with Icons -->
         <nav class="nav-bar">
-            <a href="/cv" data-label="CV">
+            <a href="/cv" use:route data-label="CV">
                 <FontAwesomeIcon icon={faFileAlt} />
             </a>
             <a
@@ -67,11 +69,14 @@
             >
                 <FontAwesomeIcon icon={faLinkedin} />
             </a>
-            <a href="/projects" data-label="Projects">
+            <a href="/projects" use:route data-label="Projects">
                 <FontAwesomeIcon icon={faMicrochip} />
             </a>
-            <a href="/embedded-guide.pdf" data-label="PDFs">
-                <FontAwesomeIcon icon={faFilePdf} />
+            <a href="/learning" use:route data-label="Learning">
+                <FontAwesomeIcon icon={faBookOpen} />
+            </a>
+            <a href="/simulation" use:route data-label="Simulation">
+                <FontAwesomeIcon icon={faWaveSquare} />
             </a>
         </nav>
     </div>

@@ -1,28 +1,25 @@
 <script lang="ts">
-  import { supabase } from "./storage";
   import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
   import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
+  import { route } from "@mateothegreat/svelte5-router";
 
-  const { data: enData } = supabase.storage
-    .from("portfolio")
-    .getPublicUrl("cv/Maher_Souey_CV_EN.pdf");
+  // PDFs live in public/cv/ and are served from the site itself.
+  const cvFiles = {
+    EN: "/cv/Maher_Souey_CV_EN.pdf",
+    FR: "/cv/Maher_Souey_CV_FR.pdf",
+  };
 
-  const { data: frData } = supabase.storage
-    .from("portfolio")
-    .getPublicUrl("cv/Maher_Souey_CV_FR.pdf");
-
-  let cvUrl: string = enData.publicUrl;
   let currentLang: "EN" | "FR" = "EN";
+  $: cvUrl = cvFiles[currentLang];
 
   function switchLanguage(lang: "EN" | "FR") {
     currentLang = lang;
-    cvUrl = lang === "EN" ? enData.publicUrl : frData.publicUrl;
   }
 </script>
 
 <section class="cv-page">
   <div class="back-button">
-    <a href="/portfolio" class="back-link">
+    <a href="/portfolio" use:route class="back-link">
       <FontAwesomeIcon icon={faArrowLeft} /> Back
     </a>
   </div>
@@ -32,13 +29,13 @@
   <div class="lang-toggle">
     <button
       class:selected={currentLang === "EN"}
-      on:click={() => switchLanguage("EN")}
+      onclick={() => switchLanguage("EN")}
     >
       English
     </button>
     <button
       class:selected={currentLang === "FR"}
-      on:click={() => switchLanguage("FR")}
+      onclick={() => switchLanguage("FR")}
     >
       Français
     </button>
