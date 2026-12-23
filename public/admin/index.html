@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Absolute path, so it also works at /admin without a trailing slash. -->
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+    <title>Portfolio – Administration</title>
+    <style>
+      /* Keep it simple: hide the Assets and Settings pages, and the side panels
+         of the editor. If a CMS update renames these, they just show up again. */
+      [role="radio"][aria-keyshortcuts^="Alt+"]:not([aria-keyshortcuts="Alt+1"]),
+      .content-editor .sidebar {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js"></script>
+  </body>
+</html>

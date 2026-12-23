@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Every save is a commit on this branch, which Vercel then deploys.
+backend:
+  name: github
+  repo: Maher99789/PortfolioHub
+  branch: main
+  auth_methods: [token]
+
+app_title: Mon portfolio
+logo:
+  src: /favicon.svg
+
+media_folder: /public/images
+public_folder: /images
+
+editor:
+  preview: false
+
+# Lists: add, edit, delete and reorder. Each one is an array in a JSON file.
+collections:
+  - name: projects
+    label: Projets
+    label_singular: Projet
+    icon: work
+    file: src/content/projects.json
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: description, label: Description, widget: text }
+      - name: tags
+        label: Technologies
+        label_singular: Technologie
+        widget: list
+        required: false
+      - name: why
+        label: Explication (facultatif)
+        widget: object
+        required: false
+        fields:
+          - { name: label, label: Titre de l'explication, widget: string }
+          - { name: text, label: Texte, widget: text }
+
+  - name: notes
+    label: Notes PDF
+    label_singular: Note
+    icon: menu_book
+    file: src/content/learning.json
+    media_folder: /public/learning
+    public_folder: /learning
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: file, label: Fichier PDF, widget: file, accept: .pdf }
+
+  - name: videos
+    label: Vidéos
+    label_singular: Vidéo
+    icon: movie
+    file: src/content/simulation.json
+    identifier_field: name
+    summary: '{{name}}'
+    media_folder: /public/simulation
+    public_folder: /simulation
+    fields:
+      - { name: name, label: Nom, widget: string }
+      - { name: description, label: Description, widget: text }
+      - name: video
+        label: Vidéo MP4
+        widget: file
+        accept: .mp4
+        hint: Vidéo courte et compressée (GitHub refuse les fichiers de plus de 100 Mo).
+
+# Single forms: edit only.
+singletons:
+  - name: profile
+    label: Accueil et contact
+    icon: home
+    file: src/content/profile.json
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: intro, label: Texte d'accueil, widget: text }
+      - { name: photo, label: Photo, widget: image }
+      - name: email
+        label: E-mail
+        widget: string
+        pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', Adresse e-mail invalide]
+      - name: github
+        label: Lien GitHub
+        widget: string
+        pattern: ['^https://', Le lien doit commencer par https://]
+      - name: linkedin
+        label: Lien LinkedIn
+        widget: string
+        pattern: ['^https://', Le lien doit commencer par https://]
+
+  - name: cv
+    label: CV
+    icon: description
+    file: src/content/cv.json
+    media_folder: /public/cv
+    public_folder: /cv
+    fields:
+      - { name: en, label: CV en anglais (PDF), widget: file, accept: .pdf }
+      - { name: fr, label: CV en français (PDF), widget: file, accept: .pdf }

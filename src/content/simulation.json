@@ -1,0 +1,17 @@
+[
+  {
+    "name": "SPI",
+    "description": "Practical demonstration of Serial Peripheral Interface (SPI) communication.",
+    "video": "/simulation/spi.mp4"
+  },
+  {
+    "name": "UART",
+    "description": "Practical demonstration of Universal Asynchronous Receiver/Transmitter (UART) communication.",
+    "video": "/simulation/uart.mp4"
+  },
+  {
+    "name": "I2C",
+    "description": "Practical demonstration of Inter-Integrated Circuit (I2C) communication.",
+    "video": "/simulation/i2c.mp4"
+  }
+]

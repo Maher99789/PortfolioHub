@@ -14,7 +14,7 @@
         faLinkedin,
     } from "@fortawesome/free-brands-svg-icons";
 
-    import maher from "../assets/maher.jpg";
+    import profile from "../content/profile.json";
 
     const welcomeAnimation = "/Welcome.lottie";
 </script>
@@ -29,7 +29,7 @@
 
     <!-- Profile Photo -->
     <div class="profile-photo">
-        <img src={maher} alt="Maher Souey" />
+        <img src={profile.photo} alt="Maher Souey" />
     </div>
 
     <!-- Center Content -->
@@ -50,14 +50,14 @@
                 <FontAwesomeIcon icon={faFileAlt} />
             </a>
             <a
-                href="https://github.com/Maher99789"
+                href={profile.github}
                 target="_blank"
                 data-label="GitHub"
             >
                 <FontAwesomeIcon icon={faGithub} />
             </a>
             <a
-                href="https://www.linkedin.com/in/maher-souey"
+                href={profile.linkedin}
                 target="_blank"
                 data-label="LinkedIn"
             >

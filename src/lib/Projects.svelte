@@ -21,7 +21,7 @@
       <article class="card">
         <h3>{p.title}</h3>
         <p>{p.description}</p>
-        {#if p.why}
+        {#if p.why?.text}
           <p class="why"><b>{p.why.label}.</b> {p.why.text}</p>
         {/if}
         <ul class="tags">
