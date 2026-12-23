@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+  import { faArrowLeft, faExpand } from "@fortawesome/free-solid-svg-icons";
   import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
   import { route } from "@mateothegreat/svelte5-router";
 
@@ -18,113 +18,125 @@
 </script>
 
 <section class="cv-page">
-  <div class="back-button">
-    <a href="/portfolio" use:route class="back-link">
+  <header class="cv-bar">
+    <a href="/portfolio" use:route class="bar-link">
       <FontAwesomeIcon icon={faArrowLeft} /> Back
     </a>
-  </div>
-  <div class="intro-cadre">
-    <h2 class="intro-title">Curriculum Vitae</h2>
-  </div>
-  <div class="lang-toggle">
-    <button
-      class:selected={currentLang === "EN"}
-      onclick={() => switchLanguage("EN")}
-    >
-      English
-    </button>
-    <button
-      class:selected={currentLang === "FR"}
-      onclick={() => switchLanguage("FR")}
-    >
-      Français
-    </button>
-  </div>
-  <iframe src={cvUrl} title="Curriculum Vitae"></iframe>
+    <h2 class="cv-title">Curriculum Vitae</h2>
+    <div class="actions">
+      <button
+        class:selected={currentLang === "EN"}
+        onclick={() => switchLanguage("EN")}
+      >
+        English
+      </button>
+      <button
+        class:selected={currentLang === "FR"}
+        onclick={() => switchLanguage("FR")}
+      >
+        Français
+      </button>
+      <a href={cvUrl} target="_blank" rel="noopener" class="bar-link">
+        <FontAwesomeIcon icon={faExpand} /> Full screen
+      </a>
+    </div>
+  </header>
+  <iframe src={`${cvUrl}#navpanes=0`} title="Curriculum Vitae"></iframe>
 </section>
 
 <style>
 .cv-page {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  padding: 1rem;
+  padding: 0.5rem;
   box-sizing: border-box;
   color: #fff;
   background: linear-gradient(135deg, #0f172a, #1e293b);
-  position: relative;
 }
 
-.back-button {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-}
-.back-link {
-  display: flex;
+/* One compact row, so the CV gets the rest of the screen. */
+.cv-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.5rem;
-  background: #1e293b;
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.2s, transform 0.2s;
 }
-.back-link:hover {
-  background: #38bdf8;
-  transform: scale(1.05);
-}
-
-.intro-cadre {
-  margin-top: 1rem;
-  align-self: center;
-  padding: 0.8rem 1.5rem;
-  border: 2px solid #38bdf8;
-  border-radius: 12px;
-  background: rgba(30, 41, 59, 0.7);
-  box-shadow: 0 0 15px rgba(22, 92, 138, 0.6);
-}
-.intro-title {
+.cv-title {
   font-family: "Poppins", sans-serif;
-  font-size: 2rem;
+  font-size: 1.4rem;
+  line-height: 1.2;
   text-align: center;
   color: #38bdf8;
   margin: 0;
-  text-shadow: 0 0 10px #38bdf8, 0 0 20px #38bdf8;
+  text-shadow: 0 0 10px #38bdf8;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
-.lang-toggle {
+.bar-link,
+.actions button {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin: 1rem 0;
-}
-.lang-toggle button {
-  padding: 0.5rem 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
   border: none;
   border-radius: 6px;
-  cursor: pointer;
   background: #1e293b;
-  color: #38bdf8;
-  font-weight: bold;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: nowrap;
   transition: background 0.2s;
 }
-.lang-toggle button:hover {
+.bar-link {
+  justify-self: start;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.actions button {
+  cursor: pointer;
+  color: #38bdf8;
+  font-weight: bold;
+}
+.bar-link:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+.actions button:hover {
   background: #0f172a;
 }
-.lang-toggle button.selected {
+.actions button.selected {
   background: #38bdf8;
   color: #0f172a;
 }
 
 iframe {
   flex: 1;
+  min-height: 0;
   width: 100%;
-  border: 2px solid #38bdf8;
+  box-sizing: border-box;
+  border: 1px solid #38bdf8;
   border-radius: 8px;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+@media (max-width: 760px) {
+  .cv-bar {
+    grid-template-columns: auto 1fr;
+  }
+  .cv-title {
+    font-size: 1.1rem;
+    text-align: right;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
 }
 </style>
