@@ -1,14 +1,11 @@
 <script lang="ts">
-  import { DotLottieSvelte } from "@lottiefiles/dotlottie-svelte";
   import { route } from "@mateothegreat/svelte5-router";
-  const robotAnimation = "/CuteRobot.lottie"; 
+  import maher from "../assets/maher.jpg";
 </script>
 
 <section class="hero">
   <div class="hero-content">
-    <div class="robot-wrapper">
-      <DotLottieSvelte src={robotAnimation} autoplay loop />
-    </div>
+    <img class="photo" src={maher} alt="Maher Souey" width="404" height="480" />
 
     <div class="text-content">
       <h1>Hi, I’m Maher 👋</h1>
@@ -49,16 +46,15 @@
   max-width: 1200px;
 }
 
-.robot-wrapper {
-  width: clamp(240px, 45vw, 600px);
+.photo {
+  width: clamp(180px, 28vw, 360px);
+  height: auto;
   aspect-ratio: 1;
   flex-shrink: 0;
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  border: 3px solid #38bdf8;
 }
 
 .text-content {

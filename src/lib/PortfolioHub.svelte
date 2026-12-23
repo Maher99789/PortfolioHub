@@ -16,7 +16,6 @@
 
     import maher from "../assets/maher.jpg";
 
-    const viewAnimation = "/viewer.lottie";
     const welcomeAnimation = "/Welcome.lottie";
 </script>
 
@@ -43,11 +42,6 @@
         <!-- Welcome Animation (no text) -->
         <div class="welcome-animation-wrapper">
             <DotLottieSvelte src={welcomeAnimation} autoplay loop />
-        </div>
-
-        <!-- Viewer Animation -->
-        <div class="viewer-wrapper">
-            <DotLottieSvelte src={viewAnimation} autoplay loop />
         </div>
 
         <!-- Navigation Bar with Icons -->
@@ -147,21 +141,6 @@
     .welcome-animation-wrapper {
         width: 260px;
         height: clamp(120px, 22vh, 200px);
-    }
-
-    .viewer-wrapper {
-        width: clamp(140px, 22vh, 200px);
-        aspect-ratio: 1;
-        animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-10px);
-        }
     }
 
     .intro-cadre {
