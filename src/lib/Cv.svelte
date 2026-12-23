@@ -3,16 +3,13 @@
   import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
   import { route } from "@mateothegreat/svelte5-router";
   import { MediaQuery } from "svelte/reactivity";
+  import cv from "../content/cv.json";
   import PdfViewer from "./PdfViewer.svelte";
 
   // Mobile browsers often cannot show a PDF inside an iframe.
   const mobile = new MediaQuery("(max-width: 760px), (pointer: coarse)");
 
-  // PDFs live in public/cv/ and are served from the site itself.
-  const cvFiles = {
-    EN: "/cv/Maher_Souey_CV_EN.pdf",
-    FR: "/cv/Maher_Souey_CV_FR.pdf",
-  };
+  const cvFiles = { EN: cv.en, FR: cv.fr };
 
   let currentLang: "EN" | "FR" = $state("EN");
   const cvUrl = $derived(cvFiles[currentLang]);

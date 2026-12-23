@@ -1,22 +1,18 @@
 <script lang="ts">
   import { route } from "@mateothegreat/svelte5-router";
-  import maher from "../assets/maher.jpg";
+  import profile from "../content/profile.json";
 </script>
 
 <section class="hero">
   <div class="hero-content">
-    <img class="photo" src={maher} alt="Maher Souey" width="404" height="480" />
+    <img class="photo" src={profile.photo} alt="Maher Souey" />
 
     <div class="text-content">
-      <h1>Hi, I’m Maher </h1>
-      <p>
-        Welcome to my embedded systems portfolio. Here you can explore
-        my projects, skills, and learn about my passion for technology.
-        Don’t hesitate to send me a message if you want to ask anything.
-      </p>
+      <h1>{profile.title}</h1>
+      <p>{profile.intro}</p>
       <div class="buttons">
         <a href="/portfolio" use:route class="primary">Portfolio Hub</a>
-        <a href="mailto:mahersoei2@gmail.com" class="secondary">Contact Me</a>
+        <a href={`mailto:${profile.email}`} class="secondary">Contact Me</a>
       </div>
     </div>
   </div>

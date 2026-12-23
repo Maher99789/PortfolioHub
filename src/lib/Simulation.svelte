@@ -3,24 +3,10 @@
   import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
   import { route } from "@mateothegreat/svelte5-router";
 
-  type Protocol = "UART" | "SPI" | "I2C";
+  import demos from "../content/simulation.json";
 
-  let proto: Protocol = $state("SPI");
-
-  const protocols: Protocol[] = ["SPI", "UART", "I2C"];
-
-  const descriptions: Record<Protocol, string> = {
-    SPI: "Practical demonstration of Serial Peripheral Interface (SPI) communication.",
-    UART: "Practical demonstration of Universal Asynchronous Receiver/Transmitter (UART) communication.",
-    I2C: "Practical demonstration of Inter-Integrated Circuit (I2C) communication.",
-  };
-
-  // Put your existing video files in public/simulation/ with these names.
-  const videoSources: Record<Protocol, string> = {
-    UART: "/simulation/uart.mp4",
-    SPI: "/simulation/spi.mp4",
-    I2C: "/simulation/i2c.mp4",
-  };
+  let current = $state(0);
+  const demo = $derived(demos[current]);
 </script>
 
 <section class="page">
@@ -35,37 +21,39 @@
   </div>
 
   <div class="tabs" role="tablist" aria-label="Select a communication protocol">
-    {#each protocols as protocol}
+    {#each demos as d, i}
       <button
         type="button"
         role="tab"
-        aria-selected={proto === protocol}
-        class:on={proto === protocol}
-        onclick={() => (proto = protocol)}
+        aria-selected={current === i}
+        class:on={current === i}
+        onclick={() => (current = i)}
       >
-        {protocol}
+        {d.name}
       </button>
     {/each}
   </div>
 
-  <p class="intro">{descriptions[proto]}</p>
+  {#if demo}
+  <p class="intro">{demo.description}</p>
 
-  <section class="video-section" aria-label={`${proto} video demonstration`}>
-    <h3>{proto} practical demonstration</h3>
+  <section class="video-section" aria-label={`${demo.name} video demonstration`}>
+    <h3>{demo.name} practical demonstration</h3>
 
-    {#key proto}
+    {#key current}
       <video
         class="protocol-video"
         controls
         preload="metadata"
         playsinline
-        aria-label={`${proto} demonstration video`}
+        aria-label={`${demo.name} demonstration video`}
       >
-        <source src={videoSources[proto]} type="video/mp4" />
+        <source src={demo.video} type="video/mp4" />
         Your browser does not support HTML video.
       </video>
     {/key}
   </section>
+  {/if}
 </section>
 
 <style>
