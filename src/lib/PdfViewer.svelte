@@ -17,21 +17,19 @@
     async function render() {
       try {
         doc = await pdfjs.getDocument(url).promise;
-        const width = container.clientWidth;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // At least 1200px, so pages stay sharp after a rotation or a pinch zoom.
+        const width = Math.max(container.clientWidth * dpr, 1200);
 
         for (let i = 1; i <= doc.numPages; i++) {
           if (cancelled) return;
           const page = await doc.getPage(i);
           const base = page.getViewport({ scale: 1 });
-          const scale = width / base.width;
-          const viewport = page.getViewport({ scale: scale * dpr });
+          const viewport = page.getViewport({ scale: width / base.width });
 
           const canvas = document.createElement("canvas");
           canvas.width = viewport.width;
           canvas.height = viewport.height;
-          canvas.style.width = `${width}px`;
-          canvas.style.height = `${viewport.height / dpr}px`;
           canvas.draggable = false;
           canvas.addEventListener("contextmenu", (e) => e.preventDefault());
           container.appendChild(canvas);
@@ -75,6 +73,8 @@
   }
   .pages :global(canvas) {
     display: block;
+    width: 100%;
+    height: auto;
     background: #fff;
     border-radius: 4px;
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);

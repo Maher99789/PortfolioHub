@@ -164,13 +164,13 @@
   .protocol-video {
     display: block;
     width: 100%;
-    max-height: 600px;
+    max-height: min(600px, 80vh);
     border: 1px solid #334155;
     border-radius: 12px;
     background: #020617;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
     .page {
       padding: 4.5rem 1rem 2rem;
     }

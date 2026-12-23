@@ -84,14 +84,15 @@
 
 <style>
     .portfolio {
-        height: 100vh;
+        min-height: 100vh;
+        min-height: 100dvh;
         background: linear-gradient(135deg, #0f172a, #1e293b);
         color: #fff;
         padding: 0rem;
         display: flex;
         flex-direction: column;
         align-items: center;
-        overflow: hidden;
+        overflow-x: clip;
         position: relative;
     }
 
@@ -119,6 +120,7 @@
 
     .profile-photo {
         position: absolute;
+        top: 1rem;
         right: 3rem;
     }
     .profile-photo img {
@@ -137,17 +139,19 @@
         justify-content: space-evenly;
         align-items: center;
         width: 100%;
+        box-sizing: border-box;
+        padding: 1rem 0;
         gap: 0.5rem;
     }
 
     .welcome-animation-wrapper {
-        width: 260px; 
-        height: 200px;
+        width: 260px;
+        height: clamp(120px, 22vh, 200px);
     }
 
     .viewer-wrapper {
-        width: 200px;
-        height: 200px;
+        width: clamp(140px, 22vh, 200px);
+        aspect-ratio: 1;
         animation: float 3s ease-in-out infinite;
     }
     @keyframes float {
@@ -233,5 +237,53 @@
     .nav-bar a:hover::after {
         opacity: 1;
         transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* No hover on touch screens: keep the labels visible under the icons. */
+    @media (max-width: 760px), (hover: none) {
+        .nav-bar {
+            display: grid;
+            grid-template-columns: repeat(6, 5rem);
+            justify-items: center;
+            gap: 2rem 0;
+            padding-bottom: 2.5rem;
+        }
+        .nav-bar a {
+            box-sizing: border-box;
+            width: 2.75rem;
+            height: 2.75rem;
+        }
+        .nav-bar a::after,
+        .nav-bar a:hover::after {
+            top: calc(100% + 0.25rem);
+            padding: 0;
+            background: none;
+            box-shadow: none;
+            opacity: 1;
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (max-width: 760px) {
+        .content {
+            padding-top: 5.5rem;
+        }
+        .profile-photo {
+            top: 0.75rem;
+            right: 1rem;
+        }
+        .profile-photo img {
+            width: 64px;
+            height: 64px;
+        }
+        .intro-title {
+            font-size: 1.6rem;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .nav-bar {
+            grid-template-columns: repeat(3, 6rem);
+        }
     }
 </style>

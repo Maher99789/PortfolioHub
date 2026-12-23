@@ -7,9 +7,7 @@
 <section class="hero">
   <div class="hero-content">
     <div class="robot-wrapper">
-      <div class="w-full h-full">
-        <DotLottieSvelte src={robotAnimation} autoplay loop />
-      </div>
+      <DotLottieSvelte src={robotAnimation} autoplay loop />
     </div>
 
     <div class="text-content">
@@ -29,29 +27,31 @@
 
 <style>
 .hero {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #0f172a, #1e293b);
   color: #fff;
   margin: 0;
-  padding: 0;
+  padding: 1.5rem;
 }
 
 .hero-content {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
+  gap: clamp(1.5rem, 5vw, 4rem);
   width: 100%;
   max-width: 1200px;
 }
 
 .robot-wrapper {
-  width: 600px;
-  height: 600px;
+  width: clamp(240px, 45vw, 600px);
+  aspect-ratio: 1;
   flex-shrink: 0;
   animation: float 3s ease-in-out infinite;
 }
@@ -72,12 +72,14 @@
 }
 
 .text-content h1 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-top: 0;
   margin-bottom: 1rem;
 }
 
 .text-content p {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.6;
   margin-bottom: 2rem;
   color: #cbd5e1;
@@ -85,6 +87,7 @@
 
 .buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -117,24 +120,15 @@
   transform: scale(1.05);
 }
 
-@media (max-width: 900px) {
+/* Phones and upright tablets: stack. Landscape phones keep the two columns. */
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
   .hero-content {
     flex-direction: column;
     text-align: center;
-    gap: 2rem;
   }
 
-  .robot-wrapper {
-    width: 200px;
-    height: 200px;
-  }
-
-  .text-content h1 {
-    font-size: 2.2rem;
-  }
-
-  .text-content p {
-    font-size: 1rem;
+  .buttons {
+    justify-content: center;
   }
 }
 </style>

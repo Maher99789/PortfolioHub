@@ -2,6 +2,11 @@
   import { faArrowLeft, faExpand } from "@fortawesome/free-solid-svg-icons";
   import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
   import { route } from "@mateothegreat/svelte5-router";
+  import { MediaQuery } from "svelte/reactivity";
+  import PdfViewer from "./PdfViewer.svelte";
+
+  // Mobile browsers often cannot show a PDF inside an iframe.
+  const mobile = new MediaQuery("(max-width: 760px), (pointer: coarse)");
 
   // PDFs live in public/cv/ and are served from the site itself.
   const cvFiles = {
@@ -9,8 +14,8 @@
     FR: "/cv/Maher_Souey_CV_FR.pdf",
   };
 
-  let currentLang: "EN" | "FR" = "EN";
-  $: cvUrl = cvFiles[currentLang];
+  let currentLang: "EN" | "FR" = $state("EN");
+  const cvUrl = $derived(cvFiles[currentLang]);
 
   function switchLanguage(lang: "EN" | "FR") {
     currentLang = lang;
@@ -41,7 +46,13 @@
       </a>
     </div>
   </header>
-  <iframe src={`${cvUrl}#navpanes=0`} title="Curriculum Vitae"></iframe>
+  {#if mobile.current}
+    {#key cvUrl}
+      <div class="reader"><PdfViewer url={cvUrl} /></div>
+    {/key}
+  {:else}
+    <iframe src={`${cvUrl}#navpanes=0`} title="Curriculum Vitae"></iframe>
+  {/if}
 </section>
 
 <style>
@@ -115,6 +126,12 @@
 .actions button.selected {
   background: #38bdf8;
   color: #0f172a;
+}
+
+.reader {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 iframe {
