@@ -105,7 +105,7 @@
     width: 100%;
     max-width: 1000px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1rem;
   }
   .card {
@@ -143,5 +143,17 @@
   .reader {
     width: 100%;
     max-width: 900px;
+  }
+
+  @media (max-width: 760px) {
+    .page {
+      padding: 4.5rem 1rem 2rem;
+    }
+    .intro-cadre {
+      margin: 0 0 1.5rem;
+    }
+    .intro-title {
+      font-size: 1.4rem;
+    }
   }
 </style>
