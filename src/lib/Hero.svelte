@@ -8,7 +8,7 @@
     <img class="photo" src={maher} alt="Maher Souey" width="404" height="480" />
 
     <div class="text-content">
-      <h1>Hi, I’m Maher 👋</h1>
+      <h1>Hi, I’m Maher </h1>
       <p>
         Welcome to my embedded systems portfolio. Here you can explore
         my projects, skills, and learn about my passion for technology.
