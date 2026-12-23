@@ -29,6 +29,22 @@ de navigateur, si on se déconnecte, ou quand le jeton expire (après un an).
 | Changer mon CV | **CV** → **Remplacer** → choisir le PDF → **Enregistrer** |
 | Changer la photo, le texte ou l'e-mail | **Accueil et contact** |
 
+### Compléter la page d'un projet
+
+Dans **Projets**, ouvrir un projet et remplir un ou plusieurs de ces champs
+(tous facultatifs). Un champ vide n'apparaît pas sur le site.
+
+- **Image principale** : la photo en haut de la page et sur la carte.
+- **Détails du projet** : le problème, la solution, le résultat. On peut mettre
+  des titres, des listes et des images.
+- **Galerie** : plusieurs photos ou rendus 3D (JPG ou PNG). Elles sont
+  compressées automatiquement.
+- **Liens** : GitHub, vidéo, article…
+- **Document PDF** : affiché tout en bas de la page (rapport, présentation…).
+
+> L'adresse de la page vient du titre : si le titre change, l'ancien lien ne
+> marche plus. Ne publier que des images qu'on a le droit de montrer.
+
 Le site se met à jour tout seul quelques minutes après l'enregistrement.
 En cas d'erreur, rien n'est perdu : chaque version est gardée sur GitHub.
 
@@ -42,7 +58,7 @@ Vercel déploie.
 
 | Section | Fichier |
 | --- | --- |
-| Projets | `src/content/projects.json` |
+| Projets | `src/content/projects.json` et `public/images/projects/`, `public/pdf/` |
 | Notes PDF | `src/content/learning.json` et `public/learning/` |
 | Vidéos | `src/content/simulation.json` et `public/simulation/` |
 | Accueil et contact | `src/content/profile.json` et `public/images/` |
