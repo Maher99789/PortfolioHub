@@ -24,6 +24,8 @@
     "@fortawesome/svelte-fontawesome": "^0.2.4",
     "@lottiefiles/dotlottie-svelte": "^0.8.14",
     "@mateothegreat/svelte5-router": "^2.16.19",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4",
     "pdfjs-dist": "^4.10.38"
   }
 }

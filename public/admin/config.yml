@@ -14,6 +14,24 @@ logo:
 media_folder: /public/images
 public_folder: /images
 
+# Photos are resized and compressed when they are uploaded.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true # a space would break images inside "details"
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1920
+          height: 1920
+  stock_assets: false
+  image_creation: false
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
 editor:
   preview: false
 
@@ -24,9 +42,11 @@ collections:
     label_singular: Projet
     icon: work
     file: src/content/projects.json
+    media_folder: /public/images/projects
+    public_folder: /images/projects
     fields:
       - { name: title, label: Titre, widget: string }
-      - { name: description, label: Description, widget: text }
+      - { name: description, label: Description courte, widget: text }
       - name: tags
         label: Technologies
         label_singular: Technologie
@@ -39,6 +59,42 @@ collections:
         fields:
           - { name: label, label: Titre de l'explication, widget: string }
           - { name: text, label: Texte, widget: text }
+      # Shown on the project page (/projects/<title>).
+      - name: cover
+        label: Image principale
+        widget: image
+        required: false
+      - name: details
+        label: Détails du projet
+        widget: richtext
+        required: false
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+        editor_components: [image]
+        hint: 'Par exemple : le problème, ma solution, le résultat.'
+      - name: gallery
+        label: Galerie (photos et rendus 3D)
+        widget: image
+        multiple: true
+        required: false
+      - name: links
+        label: Liens
+        label_singular: Lien
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Nom (ex. GitHub), widget: string }
+          - name: url
+            label: Adresse
+            widget: string
+            pattern: ['^https://', Le lien doit commencer par https://]
+      - name: pdf
+        label: Document PDF
+        widget: file
+        accept: .pdf
+        required: false
+        media_folder: /public/pdf
+        public_folder: /pdf
 
   - name: notes
     label: Notes PDF

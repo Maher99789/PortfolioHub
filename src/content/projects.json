@@ -2,15 +2,20 @@
   {
     "title": "Electric motor test bench",
     "description": "Desktop application used as a test bench for an electric motor framework.",
-    "why": {
-      "label": "Why Wails",
-      "text": "Wails combines a Go backend with a web interface and uses the system webview, so apps are small and fast, and build for Windows, macOS and Linux."
-    },
     "tags": [
       "Wails",
       "Svelte",
       "TypeScript"
-    ]
+    ],
+    "why": {
+      "label": "Why Wails",
+      "text": "Wails combines a Go backend with a web interface and uses the system webview, so apps are small and fast, and build for Windows, macOS and Linux."
+    },
+    "pdf": "",
+    "cover": "",
+    "details": "",
+    "gallery": [],
+    "links": []
   },
   {
     "title": "STM32H7 touchscreen interface",

@@ -19,16 +19,22 @@
   <div class="grid">
     {#each projects as p}
       <article class="card">
-        <h3>{p.title}</h3>
+        {#if p.cover}
+          <img src={p.cover} alt="" loading="lazy" />
+        {/if}
+        <h3>
+          <a href={`/projects/${p.slug}`} use:route>{p.title}</a>
+        </h3>
         <p>{p.description}</p>
         {#if p.why?.text}
           <p class="why"><b>{p.why.label}.</b> {p.why.text}</p>
         {/if}
         <ul class="tags">
-          {#each p.tags as t}
+          {#each p.tags ?? [] as t}
             <li>{t}</li>
           {/each}
         </ul>
+        <span class="more">View project →</span>
       </article>
     {/each}
   </div>
@@ -97,6 +103,44 @@
     border-top: 3px solid #38bdf8;
     border-radius: 10px;
     padding: 1.2rem;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1rem;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .card {
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+  }
+  .card h3 a {
+    color: inherit;
+  }
+  /* The title link covers the whole card. */
+  .card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .more {
+    align-self: flex-start;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    color: #38bdf8;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .card:hover .more {
+    background: #38bdf8;
+    color: #0f172a;
   }
   .card h3 {
     margin: 0 0 0.5rem;

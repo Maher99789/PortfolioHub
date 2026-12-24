@@ -12,6 +12,11 @@
     { path: "/portfolio", component: PortfolioHub },
     { path: "/cv", component: Cv },
     { path: "/projects", component: Projects },
+    // After "/projects": it matches too, and the router keeps the last match.
+    {
+      path: /^\/projects\/(?<slug>[^/]+)\/?$/,
+      component: async () => import("./lib/ProjectPage.svelte"),
+    },
     { path: "/learning", component: Learning },
     { path: "/simulation", component: Simulation },
   ];
