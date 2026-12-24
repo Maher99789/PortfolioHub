@@ -26,7 +26,13 @@
       "TouchGFX",
       "STM32CubeIDE",
       "CubeMX"
-    ]
+    ],
+    "why": null,
+    "cover": "",
+    "details": "**Context**\nA client project: a touchscreen interface on an STM32H7 microcontroller. Source code and screenshots are confidential.\n\n**What I did**\n\n- Configured the microcontroller and its peripherals with STM32CubeMX.\n- Designed the screens and user interactions in TouchGFX Designer.\n- Connected the interface to the application logic in C++.\n- Built, debugged and tested on the board with STM32CubeIDE.",
+    "gallery": [],
+    "links": [],
+    "pdf": ""
   },
   {
     "title": "Microcontroller drivers for ATSAM",
