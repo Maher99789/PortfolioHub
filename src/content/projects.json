@@ -43,8 +43,22 @@
     "description": "Robotics project built with the ROS 2 framework.",
     "tags": [
       "ROS 2",
-      "Robotics"
-    ]
+      "Robotics",
+      "Gazebo",
+      "RVIz",
+      "Python"
+    ],
+    "why": null,
+    "cover": "",
+    "details": "",
+    "gallery": [],
+    "links": [
+      {
+        "label": "Maher99789",
+        "url": "https://github.com/Maher99789/gazebo_simulation.git"
+      }
+    ],
+    "pdf": ""
   },
   {
     "title": "Personal portfolio website",
