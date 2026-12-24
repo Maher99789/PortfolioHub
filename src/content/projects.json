@@ -42,7 +42,13 @@
       "ATSAM",
       "UART",
       "QSPI flash"
-    ]
+    ],
+    "why": null,
+    "cover": "",
+    "details": "**Context**\nLow-level drivers for an ATSAM microcontroller, covering serial communication and data storage.\n\n**What I did**\n\n- **UART driver:** peripheral configuration, sending and receiving data.\n- **Internal flash driver:** reading, erasing and writing the microcontroller's own memory.\n- **External QSPI flash driver:** communication with an external memory chip to read, erase and program data.\n\n**Key point**\nFlash memory must be erased before new data is written, so the drivers have to manage erase blocks and wait until each operation is finished.",
+    "gallery": [],
+    "links": [],
+    "pdf": ""
   },
   {
     "title": "Robotics with ROS 2",
