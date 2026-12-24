@@ -16,7 +16,7 @@
     "details": "**Problem**\nTesting an electric scooter by hand is slow and hard to repeat.\n\n**My solution**\nA test bench with a desktop application (Wails, Svelte, TypeScript), and an enclosure designed in CATIA V5 to group the electronic boards: Gateway, PoRelay and CM4.\n\n**Mechanical design**\nDIN rail mounting, two-level internal layout, cooling fan, front display, cable gland and fixing brackets.",
     "gallery": [],
     "links": [],
-    "pdf": "/pdf/portfolio_testbench.pdf"
+    "pdf": "/pdf/ev_scooter_portfolio_full.pdf"
   },
   {
     "title": "STM32H7 touchscreen interface",
