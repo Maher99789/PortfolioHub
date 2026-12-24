@@ -63,13 +63,23 @@
   {
     "title": "Personal portfolio website",
     "description": "The website you are viewing, built as a Svelte and TypeScript project.",
+    "tags": [
+      "Svelte",
+      "TypeScript"
+    ],
     "why": {
       "label": "Why Svelte and TypeScript",
       "text": "Svelte compiles to small, fast JavaScript, and TypeScript catches mistakes before the code runs. The result is a light page that is easy to maintain."
     },
-    "tags": [
-      "Svelte",
-      "TypeScript"
-    ]
+    "cover": "",
+    "details": "",
+    "gallery": [],
+    "links": [
+      {
+        "label": "Maher99789",
+        "url": "https://github.com/Maher99789/PortfolioHub"
+      }
+    ],
+    "pdf": ""
   }
 ]
