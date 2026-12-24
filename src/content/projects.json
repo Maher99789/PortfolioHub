@@ -62,7 +62,7 @@
     ],
     "why": null,
     "cover": "",
-    "details": "",
+    "details": "**Context**\nSimulation of a dual-arm robot (two 6-axis Fairino FR3 arms) with ROS 2 Humble and Gazebo Ignition Fortress.\n\n**What I did**\n\n- Described both arms in a single URDF/Xacro model, with a RealSense D435i camera in the scene.\n- Configured ros2_control with one joint trajectory controller per arm and a joint state broadcaster.\n- Wrote launch files for Gazebo and RViz 2.\n- Developed a Python node that sends trajectories to both arms to produce a repeated movement.\n\n**Result**\nBoth arms are spawned in the simulation and controlled independently through ROS 2 topics",
     "gallery": [],
     "links": [
       {
