@@ -84,7 +84,7 @@
       "text": "Svelte compiles to small, fast JavaScript, and TypeScript catches mistakes before the code runs. The result is a light page that is easy to maintain."
     },
     "cover": "",
-    "details": "",
+    "details": "**Context**\nMy personal portfolio, presenting my projects, CV, learning notes and interactive simulations of SPI, UART and I2C.\n\n**What I did**\n\n- Built the site with Svelte 5, TypeScript and Vite.\n- Created a page for each project, with a gallery, links and an embedded PDF viewer.\n- Added step-by-step protocol simulations.\n- Integrated Sveltia CMS, so content can be edited from an admin page without touching the code.\n\n**Deployment**\nEach change saved on GitHub is automatically deployed by Vercel.",
     "gallery": [],
     "links": [
       {
