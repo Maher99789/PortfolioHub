@@ -1,21 +1,22 @@
 [
   {
-    "title": "Electric motor test bench",
-    "description": "Desktop application used as a test bench for an electric motor framework.",
+    "title": "Electric scooter test bench",
+    "description": "Desktop application used as a test bench for an electric scooter framework.",
     "tags": [
       "Wails",
       "Svelte",
-      "TypeScript"
+      "TypeScript",
+      "CATIA V5"
     ],
     "why": {
       "label": "Why Wails",
       "text": "Wails combines a Go backend with a web interface and uses the system webview, so apps are small and fast, and build for Windows, macOS and Linux."
     },
-    "pdf": "",
     "cover": "",
-    "details": "",
+    "details": "**Problem**\nTesting an electric scooter by hand is slow and hard to repeat.\n\n**My solution**\nA test bench with a desktop application (Wails, Svelte, TypeScript), and an enclosure designed in CATIA V5 to group the electronic boards: Gateway, PoRelay and CM4.\n\n**Mechanical design**\nDIN rail mounting, two-level internal layout, cooling fan, front display, cable gland and fixing brackets.",
     "gallery": [],
-    "links": []
+    "links": [],
+    "pdf": "/pdf/portfolio_testbench.pdf"
   },
   {
     "title": "STM32H7 touchscreen interface",
